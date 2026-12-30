@@ -3,8 +3,12 @@ set -euxo pipefail
 
 dnf install -y httpd
 
-INSTANCE_ID="$(curl -s http://169.254.169.254/latest/meta-data/instance-id)"
-AZ="$(curl -s http://169.254.169.254/latest/meta-data/placement/availability-zone)"
+TOKEN="$(curl -sS -X PUT "http://169.254.169.254/latest/api/token" \
+  -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")"
+INSTANCE_ID="$(curl -sS -H "X-aws-ec2-metadata-token: ${TOKEN}" \
+  http://169.254.169.254/latest/meta-data/instance-id)"
+AZ="$(curl -sS -H "X-aws-ec2-metadata-token: ${TOKEN}" \
+  http://169.254.169.254/latest/meta-data/placement/availability-zone)"
 
 cat > /var/www/html/index.html <<EOF
 <!doctype html>

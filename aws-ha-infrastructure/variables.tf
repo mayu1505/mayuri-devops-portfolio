@@ -2,6 +2,11 @@ variable "project_name" {
   description = "Short prefix used to name and tag project resources."
   type        = string
   default     = "mayuri-ha-web"
+
+  validation {
+    condition     = can(regex("^[A-Za-z0-9][A-Za-z0-9-]{0,19}$", var.project_name))
+    error_message = "project_name must start with a letter or number and contain only letters, numbers, or hyphens (maximum 20 characters)."
+  }
 }
 
 variable "environment" {
@@ -17,9 +22,21 @@ variable "aws_region" {
 }
 
 variable "vpc_cidr" {
-  description = "CIDR block for the project VPC."
+  description = "CIDR block for the project VPC. The /16 to /20 range keeps the generated /24 to /28 subnets within AWS subnet size limits."
   type        = string
   default     = "10.20.0.0/16"
+
+  validation {
+    condition = (
+      can(cidrnetmask(var.vpc_cidr)) &&
+      try(
+        tonumber(split("/", var.vpc_cidr)[1]) >= 16 &&
+        tonumber(split("/", var.vpc_cidr)[1]) <= 20,
+        false
+      )
+    )
+    error_message = "vpc_cidr must be a valid IPv4 CIDR with a prefix between /16 and /20 for this subnet layout."
+  }
 }
 
 variable "instance_type" {
@@ -80,4 +97,9 @@ variable "allowed_http_cidr" {
   description = "IPv4 CIDR allowed to reach the public ALB over HTTP. Restrict this where possible."
   type        = string
   default     = "0.0.0.0/0"
+
+  validation {
+    condition     = can(cidrnetmask(var.allowed_http_cidr))
+    error_message = "allowed_http_cidr must be a valid IPv4 CIDR block."
+  }
 }

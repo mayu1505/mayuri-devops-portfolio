@@ -85,6 +85,19 @@ probe_success
 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
 ```
 
+## Grafana dashboard
+
+A Grafana dashboard was built with these panels and PromQL queries:
+
+| Panel | Query | Visualization |
+|---|---|---|
+| CPU Utilization | `100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)` | Time series |
+| Memory Utilization | `100 * (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes))` | Time series |
+| Container Memory Usage | `container_memory_usage_bytes` | Time series |
+| Application Availability | `probe_success` | Stat (1 = UP, 0 = DOWN) |
+
+The dashboard is configured locally in Grafana; its UI state is not stored in this repository. The PromQL expressions are documented here so the panels can be recreated.
+
 ## Incident exercises and observed results
 
 ### 1. Demo web service unavailable
@@ -157,9 +170,11 @@ curl -I http://localhost:8081
 - [x] Docker Compose configuration validated locally.
 - [x] All expected Prometheus targets verified UP.
 - [x] Grafana Prometheus data source and Explore metrics verified.
+- [x] Grafana dashboard panels created for CPU, memory, container memory, and application availability.
 - [x] Application-down probe failure, alert firing, and recovery verified.
 - [x] Node Exporter scrape failure and metric recovery verified.
 - [ ] Node Exporter alert firing and recovery separately recorded.
+- [ ] Active Alerts summary panel and final dashboard layout verified.
 - [ ] Container resource-pressure exercise completed.
 - [ ] External notification integration configured and tested.
 

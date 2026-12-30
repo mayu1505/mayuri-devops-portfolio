@@ -54,7 +54,7 @@ Open `http://localhost:8080` in a browser. Stop the container with `Ctrl+C`.
 - Uses an unprivileged Nginx image and listens on port 8080.
 - The workflow uses the repository-provided `GITHUB_TOKEN`; no personal access token is required for GHCR publishing.
 - Package write permission is scoped to the publishing workflow.
-- Trivy scans for HIGH and CRITICAL vulnerabilities and blocks the workflow when CRITICAL findings are detected.
+- Trivy scans for HIGH and CRITICAL vulnerabilities and blocks the workflow when HIGH or CRITICAL findings with available fixes are detected.
 - Third-party GitHub Actions are referenced by version tags in this learning implementation. Pinning actions to verified full commit SHAs is a recommended hardening step.
 
 ## Validation checklist

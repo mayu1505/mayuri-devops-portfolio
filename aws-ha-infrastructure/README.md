@@ -1,6 +1,6 @@
 # Project 1: Highly Available AWS Infrastructure with Terraform
 
-> **Status:** In progress — repository scaffold and first Terraform implementation.
+> **Status:** In progress — initial Terraform implementation committed; local validation and AWS deployment are still pending.
 
 ## Objective
 
@@ -32,7 +32,7 @@ aws-ha-infrastructure/
 
 ## Prerequisites
 
-- An AWS account with permission to create VPC, subnet, route, Elastic IP, NAT Gateway, security group, EC2, IAM instance profile (if added in a later iteration), ALB, and Auto Scaling resources.
+- An AWS account with permission to create VPC, subnet, route, Elastic IP, NAT Gateway, security group, EC2, ALB, and Auto Scaling resources.
 - AWS CLI configured with a named profile or another credential method.
 - Terraform CLI installed.
 - A budget alert in AWS Billing before creating billable resources.
@@ -99,6 +99,10 @@ Refresh the page a few times and inspect the response to see which instance serv
 terraform destroy
 ```
 
-## Current implementation scope
+## Next implementation iterations
 
-This first iteration creates the network, ALB, Launch Template, and Auto Scaling Group. We will add SSM-based administration, HTTPS, stronger observability, and automated failure tests in subsequent iterations. Do not describe the project as production-ready until those controls are implemented and tested.
+- Add reusable Terraform modules and an S3 remote backend with state locking and encryption.
+- Add SSM-based administration so operators do not need inbound SSH.
+- Add HTTPS, centralized logging, stronger observability, and automated failure tests.
+
+Do not describe the project as production-ready until those controls are implemented and tested.

@@ -2,9 +2,9 @@
 
 ## Objective
 
-Build a practical observability lab that collects host, container, and application availability metrics; visualizes them; evaluates alert rules; and supports a repeatable incident-response exercise.
+Build a practical observability lab that collects host, container, and application availability metrics; visualizes them; evaluates alert rules; and supports repeatable incident-response exercises.
 
-This first phase runs locally with Docker Compose. It does not create AWS resources or claim CloudWatch integration.
+This phase runs locally with Docker Compose. It does not create AWS resources or claim CloudWatch integration.
 
 ## Architecture
 
@@ -66,37 +66,69 @@ Open these local endpoints:
 
 Grafana's initial local credentials are documented in `.env.example`. Change the password before using this lab beyond a local machine. Services bind to localhost, not all network interfaces.
 
-## First validation
+## Validation performed
 
-```bash
-docker compose ps
-docker compose logs --tail=50 prometheus
-docker compose logs --tail=50 grafana
-```
+The following checks were completed in the local WSL2/Docker environment:
 
-In Prometheus, open **Status → Targets** and confirm targets become UP. Query:
+- `docker compose config` completed successfully.
+- All seven Compose services started; cAdvisor reported healthy.
+- All expected Prometheus scrape targets were reported UP.
+- Grafana connected successfully to the provisioned Prometheus data source.
+- Grafana Explore returned results for `up` and the Node Exporter CPU utilization query.
+- The Blackbox HTTP probe returned `probe_success = 1` while the demo web service was available.
+
+Useful PromQL checks:
 
 ```promql
 up
-```
-
-Then check the HTTP probe:
-
-```promql
 probe_success
+100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
 ```
 
-In Grafana, add or use the provisioned Prometheus data source and explore `up`, `node_cpu_seconds_total`, and `container_memory_usage_bytes`.
+## Incident exercises and observed results
 
-## Incident exercises
+### 1. Demo web service unavailable
 
-Do these only after the base stack is running and healthy.
+Commands:
 
-1. **Application unavailable:** stop the demo service with `docker compose stop demo-web`. Confirm the blackbox probe fails and the `WebProbeFailed` alert fires. Restore it with `docker compose start demo-web`.
-2. **Exporter unavailable:** stop Node Exporter with `docker compose stop node-exporter`. Confirm the target becomes DOWN and `NodeExporterDown` fires. Restore it with `docker compose start node-exporter`.
-3. **Container resource pressure:** inspect CPU and memory metrics in Grafana. We will add a controlled resource-pressure test after baseline validation.
+```bash
+docker compose stop demo-web
+```
 
-For each incident, record the symptom, alert, investigation commands, root cause, remediation, and recovery evidence. Do not report an alert as tested until its firing and recovery have actually been observed.
+Observed:
+- The Blackbox probe changed from `probe_success = 1` to `probe_success = 0`.
+- The `WebProbeFailed` alert reached **Firing** in Prometheus.
+- After recovery with the command below, the probe returned to `1` and the alert returned to **Inactive**.
+
+```bash
+docker compose start demo-web
+```
+
+### 2. Node Exporter unavailable
+
+Commands:
+
+```bash
+docker compose stop node-exporter
+```
+
+Observed:
+- `up{job="node-exporter"}` changed to `0`.
+- After recovery with the command below, the query returned to `1`.
+
+```bash
+docker compose start node-exporter
+```
+
+The Node Exporter metric failure and recovery were verified. The alert's firing state was not separately recorded as evidence.
+
+### 3. Container resource inspection
+
+Use Grafana Explore to inspect CPU and memory metrics. A controlled resource-pressure test remains future work.
+
+## Alert notification scope
+
+Prometheus alert rules are evaluated and Prometheus sends alerts to the local Alertmanager instance. The current Alertmanager configuration uses a local receiver without an email, Slack, or other external notification integration. Alert firing in Prometheus is verified; delivery of external notifications is not configured or claimed.
 
 ## Troubleshooting commands
 
@@ -122,11 +154,14 @@ curl -I http://localhost:8081
 ## Current status
 
 - [x] Initial monitoring configuration and Docker Compose stack committed.
-- [ ] Docker Compose configuration validated locally.
-- [ ] All expected Prometheus targets verified UP.
-- [ ] Grafana dashboards and metrics verified.
-- [ ] Application-down alert observed and recovery verified.
-- [ ] Exporter-down alert observed and recovery verified.
+- [x] Docker Compose configuration validated locally.
+- [x] All expected Prometheus targets verified UP.
+- [x] Grafana Prometheus data source and Explore metrics verified.
+- [x] Application-down probe failure, alert firing, and recovery verified.
+- [x] Node Exporter scrape failure and metric recovery verified.
+- [ ] Node Exporter alert firing and recovery separately recorded.
+- [ ] Container resource-pressure exercise completed.
+- [ ] External notification integration configured and tested.
 
 ## Future extensions
 

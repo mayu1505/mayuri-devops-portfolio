@@ -78,7 +78,7 @@ aws-ha-infrastructure/
 
 - Terraform CLI **1.9.0 or later**.
 - AWS CLI installed and configured.
-- An AWS account with permissions to create the VPC, networking, security group, IAM, EC2, load-balancing, and Auto Scaling resources used by this configuration.
+- An AWS account with permissions to create the VPC, networking, security group, EC2, load-balancing, and Auto Scaling resources used by this configuration.
 - An AWS Budget or billing alert configured before creating billable resources.
 
 Verify the local tools and AWS identity:

@@ -42,7 +42,7 @@ These projects are planned as practical, end-to-end implementations. Each will i
 - Use Terraform modules and remote state with secure state management.
 - Document architecture decisions, validation, cost considerations, and failure testing.
 
-**Status:** Planned
+**Status:** In progress — initial Terraform scaffold committed; validation and deployment pending
 
 ### 2. End-to-End DevSecOps CI/CD Pipeline
 

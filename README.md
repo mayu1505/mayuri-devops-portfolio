@@ -42,7 +42,7 @@ These projects are planned as practical, end-to-end implementations. Each will i
 - Use Terraform modules and remote state with secure state management.
 - Document architecture decisions, validation, cost considerations, and failure testing.
 
-**Status:** In progress — initial Terraform scaffold committed; validation and deployment pending
+**Status:** Terraform implementation committed; local formatting and validation passed. Historical hands-on deployment was reported; fresh AWS runtime verification remains separate.
 
 ### 2. End-to-End DevSecOps CI/CD Pipeline
 
@@ -55,7 +55,7 @@ These projects are planned as practical, end-to-end implementations. Each will i
 - Deploy the application to Kubernetes using declarative manifests.
 - Verify rollout health and document a safe rollback procedure.
 
-**Status:** Planned
+**Status:** Initial implementation committed; local Docker and GitHub Actions validation are the next steps.
 
 ### 3. Cloud Monitoring, Alerting & Incident Response
 

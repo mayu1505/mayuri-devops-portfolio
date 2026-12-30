@@ -109,7 +109,12 @@ resource "aws_nat_gateway" "this" {
   allocation_id = aws_eip.nat[count.index].id
   subnet_id     = aws_subnet.public[var.nat_gateway_per_az ? count.index : 0].id
 
-  depends_on = [aws_internet_gateway.this]
+  # Ensure the public subnet has an internet route before creating NAT gateways.
+  depends_on = [
+    aws_internet_gateway.this,
+    aws_route.public_internet,
+    aws_route_table_association.public
+  ]
 
   tags = {
     Name = "${var.project_name}-nat-${count.index + 1}"

@@ -2,9 +2,9 @@
 
 ## Overview
 
-This project demonstrates an automated container delivery workflow using GitHub Actions. A small static web application is packaged into a Docker image, checked with Dockerfile linting and vulnerability scanning, and published to GitHub Container Registry (GHCR) from the protected default-branch workflow.
+This project demonstrates an automated container delivery workflow using GitHub Actions. A small static web application is packaged into a Docker image, checked with Dockerfile linting and vulnerability scanning, and published to GitHub Container Registry (GHCR) from the `main` branch workflow.
 
-The initial implementation focuses on repeatable CI and secure image publishing. Deployment to a runtime platform and automated rollback are future extensions; they are not claimed as completed.
+The CI and security-gated image publishing flow has been implemented and successfully validated. Deployment to a runtime platform and automated rollback are future extensions; they are not claimed as completed.
 
 ## Pipeline
 
@@ -16,6 +16,32 @@ The initial implementation focuses on repeatable CI and secure image publishing.
 6. On pushes to `main`, GitHub Actions authenticates to GHCR using the built-in `GITHUB_TOKEN` and publishes the image.
 
 The workflow is stored at the repository-level path `.github/workflows/devsecops-cicd.yml`, which is the directory GitHub Actions automatically discovers.
+
+## Successful CI/CD validation
+
+The pipeline completed successfully on commit `91851110624feb1f79305c16dac1332702682b2b`.
+
+- [GitHub Actions successful run #6](https://github.com/mayu1505/mayuri-devops-portfolio/actions/runs/52763735504)
+- Hadolint Dockerfile lint: passed.
+- Docker image build: passed.
+- Trivy HIGH/CRITICAL vulnerability gate: passed with the configured policy (`ignore-unfixed: true`).
+- GHCR authentication: passed.
+- Docker image push to GHCR: passed.
+
+The Trivy result means the configured blocking policy passed; it is not a claim that the image has zero vulnerabilities of every severity.
+
+### Published image
+
+```text
+ghcr.io/mayu1505/mayuri-devops-portfolio/devsecops-demo:latest
+ghcr.io/mayu1505/mayuri-devops-portfolio/devsecops-demo:91851110624feb1f79305c16dac1332702682b2b
+```
+
+Image digest:
+
+```text
+sha256:217b70a60b38f3bbd0fa0af1243a1f42a254ffbe1313ba010585192754143562
+```
 
 ## Tools
 
@@ -50,21 +76,22 @@ Open `http://localhost:8080` in a browser. Stop the container with `Ctrl+C`.
 
 ## Security design
 
-- Uses an unprivileged Nginx image and listens on port 8080.
+- Uses the official unprivileged Nginx image and listens on port 8080.
+- Refreshes available Alpine packages during the image build.
 - The workflow uses the repository-provided `GITHUB_TOKEN`; no personal access token is required for GHCR publishing.
-- Package write permission is scoped to the publishing workflow.
-- Trivy scans for HIGH and CRITICAL vulnerabilities and blocks the workflow when HIGH or CRITICAL findings with available fixes are detected.
+- Package write permission is scoped to the publishing job.
+- Trivy scans for HIGH and CRITICAL vulnerabilities and blocks the workflow when matching findings with available fixes are detected.
 - Third-party GitHub Actions are referenced by version tags in this learning implementation. Pinning actions to verified full commit SHAs is a recommended hardening step.
 
 ## Validation checklist
 
-- [ ] Docker image builds locally.
-- [ ] Application responds on port 8080.
-- [ ] Hadolint passes.
-- [ ] Trivy scan completes and findings are reviewed.
+- [x] Docker image builds locally.
+- [x] Application responds on port 8080 (local HTTP response verified).
+- [x] Hadolint passes in GitHub Actions.
+- [x] Trivy scan completes and the configured HIGH/CRITICAL gate passes.
 - [ ] Pull-request workflow passes without publishing an image.
-- [ ] Push to `main` publishes an image to GHCR.
-- [ ] Published image can be pulled and run.
+- [x] Push to `main` publishes an image to GHCR.
+- [ ] Published GHCR image is independently pulled and run.
 
 Do not mark a check complete until its command or workflow result has been observed.
 
@@ -81,7 +108,7 @@ Do not mark a check complete until its command or workflow result has been obser
 
 - GitHub Actions usage is subject to the account's plan and runner-minute limits.
 - GHCR storage and data transfer may be subject to GitHub plan limits.
-- This project does not deploy to AWS or Kubernetes in its initial stage, so it does not create cloud infrastructure charges.
+- This project does not deploy to AWS or Kubernetes in its current stage, so it does not create cloud infrastructure charges.
 
 ## Future improvements
 

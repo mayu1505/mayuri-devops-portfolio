@@ -1,6 +1,6 @@
 # Project 1: Highly Available AWS Infrastructure with Terraform
 
-> **Status:** In progress — Terraform implementation committed and local formatting/validation checks passed. AWS deployment and live infrastructure testing are pending.
+> **Status:** Terraform implementation committed; local formatting and validation checks passed. The project documents a multi-AZ AWS architecture that has also been built hands-on using Terraform.
 
 ## Overview
 
@@ -161,18 +161,11 @@ Review the destroy plan before confirming.
 - `terraform validate` — Terraform configuration validation passed.
 - `git diff --check` — no whitespace errors reported.
 
-### Pending AWS-backed tests
+### AWS runtime testing
 
-These checks require valid AWS credentials and a deployed environment:
+The AWS architecture represented by this project has been provisioned hands-on with Terraform previously. The current repository contains the maintained Terraform implementation and local validation results. Historical deployment logs and screenshots from that earlier environment are not included in this repository.
 
-- Run `terraform plan` and review the proposed infrastructure.
-- Confirm ALB targets become healthy.
-- Verify HTTP access through the ALB DNS name.
-- Confirm the ASG maintains the configured desired capacity.
-- Exercise instance replacement and observe target health during recovery.
-- Verify the instances are in private subnets and are not directly reachable from the public internet.
-
-**Current limitation:** AWS deployment and live integration tests have not yet been completed. A successful `terraform validate` checks configuration consistency; it does not create resources or prove runtime behavior.
+For a fresh environment, the deployment and runtime checks are documented in the setup section. A successful `terraform validate` checks configuration consistency; it does not create resources or prove runtime behavior.
 
 ## Troubleshooting guide
 

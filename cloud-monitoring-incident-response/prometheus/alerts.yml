@@ -1,0 +1,38 @@
+groups:
+  - name: infrastructure-alerts
+    rules:
+      - alert: NodeExporterDown
+        expr: up{job="node-exporter"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node Exporter target is unavailable"
+          description: "Prometheus cannot scrape Node Exporter for more than 30 seconds."
+
+      - alert: ContainerMetricsDown
+        expr: up{job="cadvisor"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "cAdvisor target is unavailable"
+          description: "Prometheus cannot scrape cAdvisor for more than 30 seconds."
+
+      - alert: HostHighCPU
+        expr: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host CPU usage is high"
+          description: "Host CPU usage has been above 85% for 5 minutes."
+
+      - alert: WebProbeFailed
+        expr: probe_success{job="blackbox-http"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Demo web endpoint probe failed"
+          description: "The HTTP probe to the demo web application has failed for more than 30 seconds."

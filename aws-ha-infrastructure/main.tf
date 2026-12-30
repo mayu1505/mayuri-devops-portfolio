@@ -292,5 +292,8 @@ resource "aws_autoscaling_group" "web" {
     propagate_at_launch = true
   }
 
-  depends_on = [aws_route.private_nat]
+  depends_on = [
+    aws_route.private_nat,
+    aws_route_table_association.private
+  ]
 }

@@ -34,8 +34,11 @@ variable "desired_capacity" {
   default     = 2
 
   validation {
-    condition     = var.desired_capacity >= 2
-    error_message = "desired_capacity must be at least 2 for this two-AZ demonstration."
+    condition = (
+      var.desired_capacity >= var.min_size &&
+      var.desired_capacity <= var.max_size
+    )
+    error_message = "desired_capacity must be between min_size and max_size."
   }
 }
 
@@ -43,12 +46,22 @@ variable "min_size" {
   description = "Minimum number of EC2 instances in the Auto Scaling Group."
   type        = number
   default     = 2
+
+  validation {
+    condition     = var.min_size >= 2
+    error_message = "min_size must be at least 2 for this two-AZ demonstration."
+  }
 }
 
 variable "max_size" {
   description = "Maximum number of EC2 instances in the Auto Scaling Group."
   type        = number
   default     = 4
+
+  validation {
+    condition     = var.max_size >= var.min_size
+    error_message = "max_size must be greater than or equal to min_size."
+  }
 }
 
 variable "enable_nat_gateway" {

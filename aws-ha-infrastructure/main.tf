@@ -23,9 +23,9 @@ data "aws_ami" "amazon_linux" {
 }
 
 locals {
-  azs              = slice(data.aws_availability_zones.available.names, 0, 2)
-  public_subnets   = [for index in range(2) : cidrsubnet(var.vpc_cidr, 8, index)]
-  private_subnets  = [for index in range(2) : cidrsubnet(var.vpc_cidr, 8, index + 10)]
+  azs               = slice(data.aws_availability_zones.available.names, 0, 2)
+  public_subnets    = [for index in range(2) : cidrsubnet(var.vpc_cidr, 8, index)]
+  private_subnets   = [for index in range(2) : cidrsubnet(var.vpc_cidr, 8, index + 10)]
   nat_gateway_count = var.enable_nat_gateway ? (var.nat_gateway_per_az ? 2 : 1) : 0
 }
 
@@ -264,13 +264,13 @@ resource "aws_launch_template" "web" {
 }
 
 resource "aws_autoscaling_group" "web" {
-  name                = "${var.project_name}-asg"
-  min_size            = var.min_size
-  max_size            = var.max_size
-  desired_capacity    = var.desired_capacity
-  vpc_zone_identifier = aws_subnet.private[*].id
-  target_group_arns   = [aws_lb_target_group.web.arn]
-  health_check_type   = "ELB"
+  name                      = "${var.project_name}-asg"
+  min_size                  = var.min_size
+  max_size                  = var.max_size
+  desired_capacity          = var.desired_capacity
+  vpc_zone_identifier       = aws_subnet.private[*].id
+  target_group_arns         = [aws_lb_target_group.web.arn]
+  health_check_type         = "ELB"
   health_check_grace_period = 180
 
   launch_template {

@@ -15,6 +15,8 @@ The initial implementation focuses on repeatable CI and secure image publishing.
 5. Trivy scans the image for HIGH and CRITICAL vulnerabilities.
 6. On pushes to `main`, GitHub Actions authenticates to GHCR using the built-in `GITHUB_TOKEN` and publishes the image.
 
+The workflow is stored at the repository-level path `.github/workflows/devsecops-cicd.yml`, which is the directory GitHub Actions automatically discovers.
+
 ## Tools
 
 - Git and GitHub
@@ -28,9 +30,6 @@ The initial implementation focuses on repeatable CI and secure image publishing.
 
 ```text
 devsecops-cicd/
-├── .github/
-│   └── workflows/
-│       └── ci-cd.yml
 ├── app/
 │   └── index.html
 ├── .dockerignore

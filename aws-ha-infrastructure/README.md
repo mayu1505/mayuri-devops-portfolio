@@ -57,7 +57,6 @@ flowchart TB
 - Amazon VPC, subnets, route tables, Internet Gateway, NAT Gateway, and Elastic IP
 - Application Load Balancer and target group
 - Amazon EC2, Launch Template, and Auto Scaling
-- AWS Identity and Access Management (IAM) instance profile/role configuration
 - Terraform and AWS CLI
 
 ## Repository structure

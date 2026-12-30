@@ -70,7 +70,7 @@ Each project is developed with architecture, implementation, setup instructions,
 - Simulate application and exporter failures, investigate symptoms, remediate, and verify recovery.
 - Add AWS CloudWatch integration as a later extension when cloud credentials are available.
 
-**Status:** Initial Docker Compose stack and monitoring configurations committed. Local configuration validation and live alert tests are pending.
+**Status:** Local Docker Compose validation passed; all expected Prometheus targets were UP. Grafana data source, Explore metrics, and CPU, memory, container-memory, and application-availability panels were created. Application-down alert firing and recovery were verified; Node Exporter scrape failure and recovery were also verified. See the project README for remaining tests.
 
 [View Project 3](./cloud-monitoring-incident-response/)
 

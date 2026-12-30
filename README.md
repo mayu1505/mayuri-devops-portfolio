@@ -1,6 +1,6 @@
 # Mayuri | DevOps Portfolio
 
-**DevOps Engineer • AWS • Terraform • CI/CD • Docker • Kubernetes • Linux • Monitoring**
+**DevOps • AWS • Terraform • CI/CD • Docker • Kubernetes • Linux • Monitoring**
 
 Welcome to my DevOps portfolio. This repository showcases hands-on cloud and DevOps implementations, infrastructure automation, deployment pipelines, and operational troubleshooting.
 
@@ -29,53 +29,57 @@ I enjoy building reliable cloud infrastructure and automating software delivery.
 
 ## Flagship Projects
 
-These projects are planned as practical, end-to-end implementations. Each will include architecture, source code, deployment instructions, validation evidence, troubleshooting scenarios, and lessons learned. Status will be updated only as work is completed.
+Each project is developed with architecture, implementation, setup instructions, validation evidence, troubleshooting scenarios, and lessons learned. Status is updated only when work is actually completed and verified.
 
 ### 1. Production-Style Highly Available AWS Infrastructure
 
-**Focus:** Build and validate a secure, resilient AWS environment using Terraform.
+**Focus:** Build and validate a resilient AWS environment using Terraform.
 
 - Design a VPC across multiple Availability Zones.
 - Configure public and private subnets, route tables, internet/NAT connectivity, and security groups.
 - Deploy an application tier using EC2, an Application Load Balancer, and an Auto Scaling Group.
-- Configure health checks and demonstrate recovery from an unhealthy instance.
-- Use Terraform modules and remote state with secure state management.
+- Configure health checks and document recovery from an unhealthy instance.
 - Document architecture decisions, validation, cost considerations, and failure testing.
 
-**Status:** Terraform implementation committed; local formatting and validation passed. Historical hands-on deployment was reported; fresh AWS runtime verification remains separate.
+**Status:** Terraform implementation committed; formatting and `terraform validate` passed locally. A fresh AWS plan and runtime verification remain pending valid AWS credentials.
+
+[View Project 1](./aws-ha-infrastructure/)
 
 ### 2. End-to-End DevSecOps CI/CD Pipeline
 
-**Focus:** Automate application build, checks, containerization, and deployment.
+**Focus:** Automate application checks, containerization, security scanning, and image publishing.
 
-- Create a GitHub Actions workflow triggered by code changes.
-- Run automated validation and tests.
-- Build and scan a Docker image for known vulnerabilities.
-- Publish the image to a container registry.
-- Deploy the application to Kubernetes using declarative manifests.
-- Verify rollout health and document a safe rollback procedure.
+- Run Dockerfile linting with Hadolint.
+- Build the application image with Docker.
+- Scan the image using Trivy with a HIGH/CRITICAL vulnerability gate.
+- Publish versioned images to GitHub Container Registry (GHCR) from the `main` branch workflow.
+- Document local runtime checks and future deployment/rollback extensions.
 
-**Status:** Initial implementation committed; local Docker and GitHub Actions validation are the next steps.
+**Status:** GitHub Actions validation and GHCR image publishing succeeded. Local container build and HTTP response were also verified; independent pull-and-run of the final published image remains pending.
+
+[View Project 2](./devsecops-cicd/)
 
 ### 3. Cloud Monitoring, Alerting & Incident Response
 
-**Focus:** Monitor an application and infrastructure, detect failures, and document recovery.
+**Focus:** Monitor host, container, and application health; detect failures; and document recovery.
 
-- Collect metrics and build dashboards with Prometheus and Grafana.
-- Configure AWS CloudWatch metrics, logs, and alarms.
-- Monitor host resources, application availability, and load-balancer target health.
-- Simulate incidents such as high resource usage and unhealthy application targets.
-- Follow a structured investigation: alert, evidence collection, root cause, remediation, and verification.
-- Document incident timelines, useful commands, and preventive actions.
+- Collect host metrics with Node Exporter and container metrics with cAdvisor.
+- Probe application availability with Blackbox Exporter.
+- Store metrics and evaluate alert rules with Prometheus.
+- Visualize metrics with Grafana and route alerts through Alertmanager.
+- Simulate application and exporter failures, investigate symptoms, remediate, and verify recovery.
+- Add AWS CloudWatch integration as a later extension when cloud credentials are available.
 
-**Status:** Planned
+**Status:** Initial Docker Compose stack and monitoring configurations committed. Local configuration validation and live alert tests are pending.
 
-## What Each Project Will Include
+[View Project 3](./cloud-monitoring-incident-response/)
+
+## What Each Project Includes
 
 1. Problem statement and requirements
-2. Architecture diagram and design decisions
-3. Complete implementation code and configuration
-4. Setup and deployment instructions
+2. Architecture and design decisions
+3. Implementation code and configuration
+4. Setup instructions
 5. Testing and validation evidence
 6. Troubleshooting and failure scenarios
 7. Security and cost considerations
@@ -88,10 +92,10 @@ mayuri-devops-portfolio/
 ├── README.md
 ├── aws-ha-infrastructure/
 ├── devsecops-cicd/
-└── monitoring-incident-response/
+└── cloud-monitoring-incident-response/
 ```
 
-Folders and implementation files will be added as each project is developed. Planned work is clearly labelled and will not be presented as completed implementation.
+Planned work is clearly labelled and is not presented as completed implementation.
 
 ## Connect
 

@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - "devsecops-cicd/**"
+      - ".github/workflows/devsecops-cicd.yml"
   push:
     branches:
       - main
     paths:
       - "devsecops-cicd/**"
+      - ".github/workflows/devsecops-cicd.yml"
   workflow_dispatch:
 
 permissions:
